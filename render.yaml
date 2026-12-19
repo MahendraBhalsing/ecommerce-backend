@@ -1,0 +1,23 @@
+# Render Blueprint: free-tier web service for the Spring Boot backend.
+# DB_URL / DB_USERNAME / DB_PASSWORD point at a free MySQL (TiDB Cloud / Aiven).
+# Set the secret values in the Render dashboard (sync: false = enter manually).
+services:
+  - type: web
+    name: ecommerce-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/products
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@java-with-mahendra.dev
+      - key: ADMIN_PASSWORD
+        sync: false
