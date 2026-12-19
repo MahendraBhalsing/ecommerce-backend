@@ -1,0 +1,37 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: ecommerce-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ecommerce_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:ecommerce_user}
+    password: ${DB_PASSWORD:ecommerce_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update   # dev only; use Flyway/Liquibase migrations in production
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  jwt:
+    # IMPORTANT: set a long random secret (>= 32 chars) via env var in production.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32chars-minimum}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}  # 24 hours
+  admin:
+    email: ${ADMIN_EMAIL:admin@java-with-mahendra.dev}
+    # DEV DEFAULT ONLY - override with ADMIN_PASSWORD env var anywhere real.
+    password: ${ADMIN_PASSWORD:admin123}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
